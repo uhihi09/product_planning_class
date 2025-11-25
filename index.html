@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <title>시그널 프로토타입</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header>
+  <h1>시그널 질문 게시판</h1>
+  <div class="user-box">
+    현재 사용자:
+    <select id="userSelect"></select>
+    <button id="addUserBtn">사용자 추가</button>
+  </div>
+</header>
+
+<main>
+  <section class="create-section">
+    <h2>질문 작성</h2>
+    <div class="form-row">
+      <label>제목</label>
+      <input id="qTitle" placeholder="제목을 입력하세요"/>
+    </div>
+    <div class="form-row">
+      <label>본문</label>
+      <textarea id="qBody" placeholder="질문 내용을 입력하세요"></textarea>
+    </div>
+    <div class="form-row">
+      <label>카테고리</label>
+      <select id="qCategory">
+        <option value="GENERAL">일반</option>
+        <option value="SCHOOL_PROJECT">학교 프로젝트</option>
+        <option value="CONCERN">고민</option>
+        <option value="FRONTEND">프론트엔드</option>
+        <option value="BACKEND">백엔드</option>
+        <option value="SECURITY">보안</option>
+        <option value="MODELING">모델링</option>
+      </select>
+      <label><input type="checkbox" id="qAnon"/> 익명</label>
+    </div>
+    <div id="similarBox" class="similar-box"></div>
+    <div id="profanityWarn" class="warn"></div>
+    <button id="createQuestionBtn" class="primary">질문 등록</button>
+  </section>
+
+  <section class="today-hot-section">
+    <h2>지금 뜨는 글</h2>
+    <div id="todayHotList" class="today-hot-list"></div>
+  </section>
+
+  <section class="filter-section">
+    <div class="tabs" id="categoryTabs"></div>
+    <div class="search-row">
+      <input id="searchInput" placeholder="검색(제목/본문)"/>
+      <button id="searchBtn">검색</button>
+      <button id="resetSearchBtn">초기화</button>
+      <button id="showFavoritesBtn">즐겨찾기 보기</button>
+      <button id="showAllBtn">전체 보기</button>
+    </div>
+  </section>
+
+  <section class="list-detail-wrapper">
+    <div class="question-list-wrapper">
+      <h2>질문 목록</h2>
+      <div id="questionList" class="question-list"></div>
+    </div>
+    <div class="question-detail-wrapper">
+      <h2>질문 상세</h2>
+      <div id="questionDetail" class="question-detail empty">
+        질문을 선택해주세요.
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
